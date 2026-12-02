@@ -1,4 +1,4 @@
-// Rust implementations of biodup.
+// Rust implementations of dup.
 
 #[derive(Clone, Debug, Default)]
 pub struct DupKeys {
@@ -79,12 +79,12 @@ fn dup_keys(refs: &BioRefModels, lens: &[(i64, i64)], hits: &[BioFragHits]) -> D
     out
 }
 
-pub fn dup_keys_pairs(_anchor: i64, refs: &BioRefModels, reads: &Vec<(BioFastqEntry, BioFastqEntry)>, hits: &Vec<BioFragHits>) -> DupKeys {
+pub fn dup_keys_pairs(_anchor: i64, refs: &BioRefModels, reads: &Vec<(BioSeqRead, BioSeqRead)>, hits: &Vec<BioFragHits>) -> DupKeys {
     let lens: Vec<(i64, i64)> = reads.iter().map(|(a, b)| (a.bases.bases.len() as i64, b.bases.bases.len() as i64)).collect();
     dup_keys(refs, &lens, hits)
 }
 
-pub fn dup_keys_reads(_anchor: i64, refs: &BioRefModels, reads: &Vec<BioFastqEntry>, hits: &Vec<BioFragHits>) -> DupKeys {
+pub fn dup_keys_reads(_anchor: i64, refs: &BioRefModels, reads: &Vec<BioSeqRead>, hits: &Vec<BioFragHits>) -> DupKeys {
     let lens: Vec<(i64, i64)> = reads.iter().map(|a| (a.bases.bases.len() as i64, 0)).collect();
     dup_keys(refs, &lens, hits)
 }

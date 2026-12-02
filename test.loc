@@ -1,5 +1,6 @@
---' The biodup test suite against biodup-rust
-module test-biodup-rust (test)
+--' The dup test suite against dup-rust
+module test-dup-rust (test)
 
-import biodup.test (test)
-import biodup-rust
+import bio/dup.test (test)
+import bio/dup-rust
+import bio/convert-rust

@@ -1,8 +1,9 @@
-name: biodup-rust
+name: dup-rust
+library: bio
 version: 0.1.0
 homepage: null
-synopsis: "Rust implementation of biodup"
-description: Read origin, biotype counts, gene body coverage and transcript integrity (TIN) as mergeable summaries over a mapper's placements, with RSeQC- and nf-core-shaped reports.
+synopsis: "Rust implementation of dup"
+description: Implements dup in Rust. Duplicate keys from placements projected to the genome, exact key counts as a mergeable table, RSeQC read_duplication and preseq-style complexity curves.
 category: bioinformatics
 license: MIT
 author: "Zebulun Arendsee"
